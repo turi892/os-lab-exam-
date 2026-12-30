@@ -9,38 +9,4 @@ git merge fees
 git push origin main
 git log -3 --oneline
 
-Q4) State diagram and software evolution
 
-State diagram: Shop stock purchase
-
-[Idle]
-  |
-  | Enter quantity
-  v
-[Quantity Entered]
-  |
-  +-- quantity <= 0 --------> [InvalidQuantity] --> [Error: invalid_argument] --> [Idle]
-  |
-  +-- quantity > 10 --------> [StockExceeded] ---> [Error: runtime_error] ---> [Idle]
-  |
-  +-- 1 <= quantity <= 10 --> [StockAvailable]
-                                  |
-                                  v
-                            [Subtract Stock]
-                                  |
-                                  v
-                            [Print Remaining Stock]
-                                  |
-                                  v
-                                [Idle]
-
-Software evolution:
-Software evolution is the process of changing and improving software throughout
-its useful lifetime to fix defects, support new requirements, improve
-performance, and adapt to a changed environment.
-
-Types of software evolution:
-1. Corrective: Fixes discovered bugs and defects.
-2. Adaptive: Changes software for a new platform, operating system, or environment.
-3. Perfective: Adds new features or improves performance and maintainability.
-4. Preventive: Makes changes to prevent future problems or make later changes easier.
